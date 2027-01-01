@@ -1,39 +1,19 @@
-# Implementation of Numeric ASNets
+# Numeric ASNets with Monte Carlo Tree Search
 
-This repository contains the code used in the ICAPS'24 paper Learning
-Generalised Policies for Numeric Planning. The paper abstract is
+A drone has several locations left to visit and a limited battery. Flying toward the nearest one is easy. Will it still have enough charge to reach the others?
 
-> We extend Action Schema Networks (ASNets) to learn generalised policies for
-> numeric planning, which features quantitative numeric state variables,
-> preconditions and effects. We propose a neural network architecture that can
-> reason about the numeric variables both directly and in context of other
-> variables. We also develop a dynamic exploration algorithm for more efficient
-> training, by better balancing the exploration versus learning tradeoff to
-> account for the greater computational demand of numeric teacher planners.
-> Experimentally, we find that the learned generalised policies are capable of
-> outperforming traditional numeric planners on some domains, and the dynamic
-> exploration algorithm to be on average much faster at learning effective
-> generalised policies than the original ASNets training algorithm.
+For my M.Sc. thesis, I extended **Numeric Action Schema Networks** with a value head and Monte Carlo Tree Search (MCTS). The policy suggests which moves to try. The value head estimates how promising a future state looks. Search uses both signals to compare routes before the drone moves.
 
-This repository is based on the original [ASNets
-implementation](https://github.com/qxcv/asnets) and inherits its structure:
+![The Numeric ASNet encodes a state. Its policy and value heads guide exploration of a search tree, with one path highlighted.](docs/figures/guided-search.png)
 
-- `asnets/` contains our implementation and experiment files. Consult
-  [`asnets/README.md`](https://github.com/thyroidr/numeric-asnets/blob/master/asnets/README.md)
-  for instructions on installing and running the code.
-- `problems/numeric` includes all problems that we used to train + test the
-  network, plus some problems which might be helpful for further research or
-  debugging.
+## How much did looking ahead help?
 
-If you use this code in an academic publication, we'd appreciate it if you cited the following paper:
+On the [Drone benchmark](problems/numeric/drone/domain.pddl), the policy alone solved **5.0 of 20 problems** on average. With search, the same networks solved **11.6 of 20**.
 
-```bibtex
-@inproceedings{wang2024numericasnets,
-  title={Learning Generalised Policies for Numeric Planning},
-  author={Wang, Ryan Xiao and Thi{\'e}baux, Sylvie},
-  booktitle={International Conference on Automated Planning and Scheduling},
-  year={2024}
-}
-```
+Across six domains, the mean solve rate rose from **44.0% to 50.8%**. I compared the same checkpoints over ten paired seeds, allowing up to six hours of search per problem.
 
-Comments & queries can go to [Ryan Wang](mailto:ryanxiaowang2001@gmail.com).
+[See all six results](docs/thesis.md#results-by-domain) · [Explore the network](docs/thesis.md#inside-the-network) · [Run an evaluation](docs/thesis.md#run-an-evaluation)
+
+---
+
+M.Sc. research by **Roee Hersco**, Ben-Gurion University of the Negev. Built on [Wang and Thiébaux’s Numeric ASNets](https://github.com/ryanxwang/numeric-asnets). [Original paper and citation](docs/thesis.md#original-work)
